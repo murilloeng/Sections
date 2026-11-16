@@ -13,9 +13,10 @@
 #include "Sections/inc/Section.hpp"
 
 //Math
-#include "Math/inc/Linear/Vector.hpp"
-#include "Math/inc/Linear/Matrix.hpp"
 #include "Math/inc/Linear/Sparse.hpp"
+#include "Math/inc/Linear/Matrix.hpp"
+#include "Math/inc/Linear/VectorN.hpp"
+#include "Math/inc/Linear/MatrixN.hpp"
 #include "Math/inc/Solvers/Bisection.hpp"
 
 namespace sections
@@ -337,11 +338,13 @@ namespace sections
 	{
 		//setup
 		double Ae;
+		math::Matrix<2, 2> J;
+		math::Matrix<6, 2> B;
+		math::Matrix<3, 6> ue;
 		const double pv[] = {
 			-1, -1, +1, -1, -1, +1, 
 			+0, -1, +0, +0, -1, +0
 		};
-		math::Matrix J(2, 2), B(6, 2), ue(3, 6);
 		std::vector<double> An(m_nodes.size(), 0);
 		for(Node& node : m_nodes) memset(node.m_gradient, 0, 6 * sizeof(double));
 		//assemble
@@ -364,7 +367,7 @@ namespace sections
 				An[element.m_nodes[i]] += Ae;
 				element.jacobian(J.data(), pv + 2 * i);
 				element.gradient(B.data(), pv + 2 * i);
-				math::Matrix(m_nodes[element.m_nodes[i]].m_gradient, 3, 2) += Ae * ue * B * J.inverse();
+				math::MatrixN(m_nodes[element.m_nodes[i]].m_gradient, 3, 2) += Ae * ue * B * J.inverse();
 			}
 		}
 		//update
@@ -396,7 +399,7 @@ namespace sections
 		m_shear_area[0] = +I3 * I3 * H[3] / (H[2] * H[3] - H[4] * H[4]);
 		m_shear_area[1] = +I2 * I2 * H[2] / (H[2] * H[3] - H[4] * H[4]);
 		m_shear_area[2] = -I2 * I3 * H[4] / (H[2] * H[3] - H[4] * H[4]);
-		m_torsion_constant = I2 + I3 - math::Vector(m_f, m_nodes.size()).inner(m_u);
+		m_torsion_constant = I2 + I3 - math::VectorN(m_f, m_nodes.size()).inner(m_u);
 		//functions
 		warping_functions();
 	}

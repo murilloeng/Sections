@@ -8,9 +8,9 @@
 #include "Sections/inc/Mesh/Element.hpp"
 
 //Math
-#include "Math/inc/Linear/Vector.hpp"
-#include "Math/inc/Linear/Matrix.hpp"
 #include "Math/inc/Linear/Sparse.hpp"
+#include "Math/inc/Linear/VectorN.hpp"
+#include "Math/inc/Linear/MatrixN.hpp"
 
 //static
 static const double A[] = {
@@ -273,14 +273,14 @@ namespace sections
 	}
 	double Element::jacobian(double* J, const double* p) const
 	{
-		 //data
-		math::Matrix B(6, 2), P(2, 6);
+		//data
+		math::MatrixN B(6, 2), P(2, 6);
 		//jacobian
 		positions(P.data());
 		gradient(B.data(), p);
-		math::Matrix(J, 2, 2) = P * B;
+		math::MatrixN(J, 2, 2) = P * B;
 		//return
-		return math::Matrix(J, 2, 2).determinant();
+		return math::MatrixN(J, 2, 2).determinant();
 	}
 
 	//interpolation
@@ -380,7 +380,7 @@ namespace sections
 	{
 		//data
 		double p[2], N[6];
-		math::Matrix B(6, 2), J(2, 2), un(3, 6);
+		math::MatrixN B(6, 2), J(2, 2), un(3, 6);
 		//position
 		fiber_position(p, fiber);
 		//warping
@@ -396,14 +396,14 @@ namespace sections
 				un(j, i) = m_section->m_nodes[m_nodes[i]].m_warping[j];
 			}
 		}
-		math::Matrix(fiber.m_gradient, 3, 2) = un * B * J.inverse();
+		math::MatrixN(fiber.m_gradient, 3, 2) = un * B * J.inverse();
 	}
 	void Element::fiber_position(double* p, const fibers::Fiber& fiber) const
 	{
 		//data
 		p[0] = p[1] = -1;
-		math::Matrix B(6, 2), P(2, 6), J(2, 2);
-		math::Vector r(2), N(6), dp(2), x(fiber.m_position, 2);
+		math::MatrixN B(6, 2), P(2, 6), J(2, 2);
+		math::VectorN r(2), N(6), dp(2), x(fiber.m_position, 2);
 		//setup
 		positions(P.data());
 		//loop
@@ -418,7 +418,7 @@ namespace sections
 			//update
 			J = P * B;
 			J.solve(dp, r);
-			math::Vector(p, 2) += dp;
+			math::VectorN(p, 2) += dp;
 		}
 	}
 }
