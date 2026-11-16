@@ -58,7 +58,7 @@ namespace sections
 		void setup_nodes(void);
 		void setup_warping(void);
 		void setup_elements(void);
-		
+
 		//compute
 		void compute_area(void);
 		void compute_center(void);
@@ -69,12 +69,12 @@ namespace sections
 		void compute_plastic_center(void);
 		void compute_elastic_modulus(void);
 		void compute_plastic_modulus(void);
-		
+
 		//warping
 		void warping_fix(void);
 		void warping_center(void);
 		void warping_functions(void);
-		
+
 		//geometry
 		virtual void setup_fibers(void);
 		virtual void setup_isolated(void);

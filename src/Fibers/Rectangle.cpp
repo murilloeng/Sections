@@ -12,7 +12,7 @@ namespace sections
 			m_position[1] = x3;
 			m_area = m_width * m_height;
 		}
-		
+
 		//destructor
 		Rectangle::~Rectangle(void)
 		{

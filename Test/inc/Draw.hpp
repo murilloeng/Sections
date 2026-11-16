@@ -29,7 +29,7 @@ public:
 
 	Type type(Type);
 	Type type(void) const;
-	
+
 	void extrema(double&, double&) const;
 
 	sections::Section* section(void);
@@ -70,17 +70,17 @@ private:
 	Type m_type;
 	What m_what;
 	double m_ue[6], m_ge[12];
-	
+
 	uint32_t m_index_lines;
 	uint32_t m_index_points;
 	uint32_t m_index_vertices;
 	uint32_t m_index_triangles;
-	
+
 	uint32_t m_counter_lines;
 	uint32_t m_counter_points;
 	uint32_t m_counter_vertices;
 	uint32_t m_counter_triangles;
-	
+
 	sections::Section* m_section;
 	const canvas::palettes::Palette* m_palette;
 
