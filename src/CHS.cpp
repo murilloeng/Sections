@@ -32,7 +32,7 @@ namespace sections
 	void CHS::catalog(const char* label)
 	{
 		bool test = false;
-		const uint32_t units = 1.00e-03;
+		const double units = 1.00e-03;
 		for(const catalog::CHS& item : catalog::CHS::m_list)
 		{
 			if(!test && strcmp(label, item.m_label) == 0)
