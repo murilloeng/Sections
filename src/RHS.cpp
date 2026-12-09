@@ -95,6 +95,32 @@ namespace sections
 		return m_radius_outer = radius_outer;
 	}
 
+	//boundary
+	Boundary RHS::boundary(void) const
+	{
+		//data
+		const double w = m_width;
+		const double h = m_height;
+		const double t = m_thickness;
+		const double r1 = m_radius_inner;
+		const double r2 = m_radius_outer;
+		//boundary
+		Boundary boundary;
+		boundary.add_polygon({
+			-w / 2, -h / 2, r2,
+			+w / 2, -h / 2, r2,
+			+w / 2, +h / 2, r2,
+			-w / 2, +h / 2, r2
+		});
+		boundary.add_polygon({
+			-w / 2 + t, -h / 2 + t, r1,
+			+w / 2 - t, -h / 2 + t, r1,
+			+w / 2 - t, +h / 2 - t, r1,
+			-w / 2 + t, +h / 2 - t, r1
+		});
+		return boundary_position(boundary);
+	}
+
 	//geometry
 	void RHS::setup_geometry_1(void) const
 	{

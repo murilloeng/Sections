@@ -6,6 +6,8 @@
 //Sections
 #include "Sections/inc/Mesh/Node.hpp"
 #include "Sections/inc/Mesh/Element.hpp"
+#include "Sections/inc/Mesh/Boundary.hpp"
+
 #include "Sections/inc/Fibers/Fiber.hpp"
 
 namespace sections
@@ -46,6 +48,9 @@ namespace sections
 		const std::vector<Element>& elements(void) const;
 		const std::vector<fibers::Fiber*>& fibers(void) const;
 
+		//boundary
+		virtual Boundary boundary(void) const;
+
 		//compute
 		void compute(void);
 
@@ -80,6 +85,9 @@ namespace sections
 		virtual void setup_isolated(void);
 		virtual void setup_geometry(void) const;
 
+		//boundary
+		Boundary& boundary_position(Boundary&) const;
+
 		//plastic center
 		static double plastic_center_function_2(double, const void**);
 		static double plastic_center_function_3(double, const void**);
@@ -89,6 +97,7 @@ namespace sections
 		double m_mesh_size;
 
 		double m_area;
+		double m_center[2];
 		double m_inertia[2];
 		double m_shear_area[3];
 		double m_shear_center[2];

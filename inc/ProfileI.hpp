@@ -18,6 +18,9 @@ namespace sections
 		//data
 		void catalog(const char*);
 
+		//boundary
+		Boundary boundary(void) const override;
+
 	private:
 		//geometry
 		void setup_geometry_1(void) const;

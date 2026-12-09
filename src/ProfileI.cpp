@@ -50,6 +50,34 @@ namespace sections
 		}
 	}
 
+	//boundary
+	Boundary ProfileI::boundary(void) const
+	{
+		//data
+		const double r = m_radius;
+		const double hw = m_web_height;
+		const double wf = m_flange_width;
+		const double tw = m_web_thickness;
+		const double tf = m_flange_thickness;
+		//boundary
+		Boundary boundary;
+		boundary.add_polygon({
+			-wf / 2, -hw / 2 - tf, 0,
+			+wf / 2, -hw / 2 - tf, 0,
+			+wf / 2, -hw / 2, 0,
+			+tw / 2, -hw / 2, r,
+			+tw / 2, +hw / 2, r,
+			+wf / 2, +hw / 2, 0,
+			+wf / 2, +hw / 2 + tf, 0,
+			-wf / 2, +hw / 2 + tf, 0,
+			-wf / 2, +hw / 2, 0,
+			-tw / 2, +hw / 2, r,
+			-tw / 2, -hw / 2, r,
+			-wf / 2, -hw / 2, 0
+		});
+		return boundary_position(boundary);
+	}
+
 	//geometry
 	void ProfileI::setup_geometry_1(void) const
 	{

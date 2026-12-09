@@ -84,6 +84,19 @@ namespace sections
 		return m_fibers_radius = fibers_radius;
 	}
 
+	//boundary
+	Boundary CHS::boundary(void) const
+	{
+		//data
+		const double t = m_thickness;
+		const double r = m_diameter / 2;
+		//boundary
+		Boundary boundary;
+		boundary.add_circle(0, 0, r);
+		boundary.add_circle(0, 0, r - t);
+		return boundary_position(boundary);
+	}
+
 	//geometry
 	void CHS::setup_fibers(void)
 	{

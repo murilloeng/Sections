@@ -24,7 +24,7 @@ namespace sections
 	//constructor
 	Section::Section(void) : 
 		m_status{false}, m_mesh_size{0}, 
-		m_area{0}, m_inertia{0, 0}, m_shear_area{0, 0, 0}, m_shear_center{0, 0}, 
+		m_area{0}, m_center{0, 0}, m_inertia{0, 0}, m_shear_area{0, 0, 0}, m_shear_center{0, 0}, 
 		m_torsion_constant{0}, m_warping_constant{0}, m_plastic_center{0, 0}, m_elastic_modulus{0, 0}, m_plastic_modulus{0, 0},
 		m_rows_map{nullptr}, m_cols_map{nullptr}, m_rows_triplet{nullptr}, m_cols_triplet{nullptr}, m_u{nullptr}, m_f{nullptr}, m_K{nullptr}
 	{
@@ -123,6 +123,12 @@ namespace sections
 	const std::vector<fibers::Fiber*>& Section::fibers(void) const
 	{
 		return m_fibers;
+	}
+
+	//boundary
+	Boundary Section::boundary(void) const
+	{
+		return Boundary();
 	}
 
 	//analysis
@@ -280,10 +286,12 @@ namespace sections
 			element.compute_center(Q);
 		}
 		//apply
+		m_center[0] = Q[0] / m_area;
+		m_center[1] = Q[1] / m_area;
 		for(Node& node : m_nodes)
 		{
-			node.m_position[0] -= Q[0] / m_area;
-			node.m_position[1] -= Q[1] / m_area;
+			node.m_position[0] -= m_center[0];
+			node.m_position[1] -= m_center[1];
 		}
 	}
 	void Section::compute_inertia(void)
@@ -529,6 +537,19 @@ namespace sections
 	void Section::setup_geometry(void) const
 	{
 		return;
+	}
+
+	//boundary
+	Boundary& Section::boundary_position(Boundary& boundary) const
+	{
+		for(uint32_t i = 0; i < boundary.m_points.size() / 2; i++)
+		{
+			const double x2 = boundary.m_points[2 * i + 0];
+			const double x3 = boundary.m_points[2 * i + 1];
+			boundary.m_points[2 * i + 0] = +x3 - m_center[0];
+			boundary.m_points[2 * i + 1] = -x2 - m_center[1];
+		}
+		return boundary;
 	}
 
 	//plastic center

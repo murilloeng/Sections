@@ -47,6 +47,15 @@ namespace sections
 		return m_fibers_radius = fibers_radius;
 	}
 
+	//boundary
+	Boundary Circle::boundary(void) const
+	{
+		//boundary
+		Boundary boundary;
+		boundary.add_circle(0, 0, m_diameter / 2);
+		return boundary_position(boundary);
+	}
+
 	//geometry
 	void Circle::setup_fibers(void)
 	{

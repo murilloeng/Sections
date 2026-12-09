@@ -55,6 +55,23 @@ namespace sections
 		return m_fibers_height = fibers_height;
 	}
 
+	//boundary
+	Boundary Rectangle::boundary(void) const
+	{
+		//data
+		const double w = m_width;
+		const double h = m_height;
+		//boundary
+		Boundary boundary;
+		boundary.add_polygon({
+			0, 0, 0,
+			w, 0, 0,
+			w, h, 0,
+			0, h, 0
+		});
+		return boundary_position(boundary);
+	}
+
 	//geometry
 	void Rectangle::setup_fibers(void)
 	{
