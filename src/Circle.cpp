@@ -50,7 +50,6 @@ namespace sections
 	//boundary
 	Boundary Circle::boundary(void) const
 	{
-		//boundary
 		Boundary boundary;
 		boundary.add_circle(0, 0, m_diameter / 2);
 		return boundary_position(boundary);
