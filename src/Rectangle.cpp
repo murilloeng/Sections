@@ -55,23 +55,6 @@ namespace sections
 		return m_fibers_height = fibers_height;
 	}
 
-	//boundary
-	Boundary Rectangle::boundary(void) const
-	{
-		//data
-		const double w = m_width;
-		const double h = m_height;
-		//boundary
-		Boundary boundary;
-		boundary.add_polygon({
-			0, 0, 0,
-			w, 0, 0,
-			w, h, 0,
-			0, h, 0
-		});
-		return boundary_position(boundary);
-	}
-
 	//geometry
 	void Rectangle::setup_fibers(void)
 	{
@@ -80,6 +63,19 @@ namespace sections
 		const uint32_t nw = m_fibers_width;
 		const uint32_t nh = m_fibers_height;
 		fibers::Fiber::create_rectangles(m_fibers, -h / 2, -w / 2, h, w, nh, nw);
+	}
+	void Rectangle::setup_boundary(void)
+	{
+		//data
+		const double w = m_width;
+		const double h = m_height;
+		//boundary
+		m_boundary.add_polygon({
+			0, 0, 0,
+			w, 0, 0,
+			w, h, 0,
+			0, h, 0
+		});
 	}
 	void Rectangle::setup_geometry(void) const
 	{

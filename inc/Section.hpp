@@ -49,7 +49,7 @@ namespace sections
 		const std::vector<fibers::Fiber*>& fibers(void) const;
 
 		//boundary
-		virtual Boundary boundary(void) const;
+		const Boundary& boundary(void) const;
 
 		//compute
 		void compute(void);
@@ -69,6 +69,7 @@ namespace sections
 		void compute_center(void);
 		void compute_inertia(void);
 		void compute_warping(void);
+		void compute_boundary(void);
 		void compute_gradients(void);
 		void compute_properties(void);
 		void compute_plastic_center(void);
@@ -83,10 +84,8 @@ namespace sections
 		//geometry
 		virtual void setup_fibers(void);
 		virtual void setup_isolated(void);
+		virtual void setup_boundary(void);
 		virtual void setup_geometry(void) const;
-
-		//boundary
-		Boundary& boundary_position(Boundary&) const;
 
 		//plastic center
 		static double plastic_center_function_2(double, const void**);
@@ -106,6 +105,8 @@ namespace sections
 		double m_plastic_center[2];
 		double m_elastic_modulus[2];
 		double m_plastic_modulus[2];
+
+		Boundary m_boundary;
 
 		int32_t* m_rows_map;
 		int32_t* m_cols_map;

@@ -18,30 +18,6 @@ namespace sections
 		return;
 	}
 
-	//boundary
-	Boundary ProfileT::boundary(void) const
-	{
-		//data
-		const double r = m_radius;
-		const double hw = m_web_height;
-		const double wf = m_flange_width;
-		const double tw = m_web_thickness;
-		const double tf = m_flange_thickness;
-		//boundary
-		Boundary boundary;
-		boundary.add_polygon({
-			-tw / 2, 0, 0,
-			+tw / 2, 0, 0,
-			+tw / 2, hw, r,
-			+wf / 2, hw, 0,
-			+wf / 2, hw + tf, 0,
-			-wf / 2, hw + tf, 0,
-			-wf / 2, hw, 0,
-			-tw / 2, hw, r
-		});
-		return boundary_position(boundary);
-	}
-
 	//geometry
 	void ProfileT::setup_geometry_1(void) const
 	{
@@ -129,6 +105,26 @@ namespace sections
 		//fibers
 		fibers::Fiber::create_rectangles(m_fibers, -x2, -wt / 2, wh, wt, nwh, nwt);
 		fibers::Fiber::create_rectangles(m_fibers, wh - x2, -fw / 2, ft, fw, nft, nfw);
+	}
+	void ProfileT::setup_boundary(void)
+	{
+		//data
+		const double r = m_radius;
+		const double hw = m_web_height;
+		const double wf = m_flange_width;
+		const double tw = m_web_thickness;
+		const double tf = m_flange_thickness;
+		//boundary
+		m_boundary.add_polygon({
+			-tw / 2, 0, 0,
+			+tw / 2, 0, 0,
+			+tw / 2, hw, r,
+			+wf / 2, hw, 0,
+			+wf / 2, hw + tf, 0,
+			-wf / 2, hw + tf, 0,
+			-wf / 2, hw, 0,
+			-tw / 2, hw, r
+		});
 	}
 	void ProfileT::setup_isolated(void)
 	{

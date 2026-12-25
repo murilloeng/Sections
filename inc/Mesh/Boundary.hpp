@@ -27,6 +27,7 @@ namespace sections
 
 		const std::vector<double>& points(void) const;
 		const std::vector<uint32_t>& offsets(void) const;
+		const std::vector<uint32_t>& triangles(void) const;
 
 		//outlines
 		void add_circle(double, double, double);
@@ -42,12 +43,14 @@ namespace sections
 		void close(void);
 
 		//geometry
+		void tessellate(void);
 		double area(uint32_t) const;
 
 		//data
 		static uint32_t m_mesh;
 		std::vector<double> m_points;
 		std::vector<uint32_t> m_offsets;
+		std::vector<uint32_t> m_triangles;
 
 		//friends
 		friend class Section;

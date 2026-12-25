@@ -27,12 +27,10 @@ namespace sections
 		uint32_t fibers_height(uint32_t);
 		uint32_t fibers_height(void) const;
 
-		//boundary
-		Boundary boundary(void) const override;
-
 	private:
 		//geometry
 		void setup_fibers(void) override;
+		void setup_boundary(void) override;
 		void setup_geometry(void) const override;
 
 		//data

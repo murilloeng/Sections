@@ -126,9 +126,9 @@ namespace sections
 	}
 
 	//boundary
-	Boundary Section::boundary(void) const
+	const Boundary& Section::boundary(void) const
 	{
-		return Boundary();
+		return m_boundary;
 	}
 
 	//analysis
@@ -137,6 +137,7 @@ namespace sections
 		setup_mesh();
 		compute_area();
 		compute_center();
+		compute_boundary();
 		compute_inertia();
 		compute_warping();
 		compute_properties();
@@ -342,6 +343,22 @@ namespace sections
 		}
 		warping_center();
 	}
+	void Section::compute_boundary(void)
+	{
+		//setup
+		m_boundary = Boundary();
+		setup_boundary();
+		//position
+		for(uint32_t i = 0; i < m_boundary.m_points.size() / 2; i++)
+		{
+			const double x2 = m_boundary.m_points[2 * i + 0];
+			const double x3 = m_boundary.m_points[2 * i + 1];
+			m_boundary.m_points[2 * i + 0] = +x3 - m_center[0];
+			m_boundary.m_points[2 * i + 1] = -x2 - m_center[1];
+		}
+		//triangles
+		if(m_boundary.outlines()) m_boundary.tessellate();
+	}
 	void Section::compute_gradients(void)
 	{
 		//setup
@@ -534,22 +551,13 @@ namespace sections
 	{
 		return;
 	}
-	void Section::setup_geometry(void) const
+	void Section::setup_boundary(void)
 	{
 		return;
 	}
-
-	//boundary
-	Boundary& Section::boundary_position(Boundary& boundary) const
+	void Section::setup_geometry(void) const
 	{
-		for(uint32_t i = 0; i < boundary.m_points.size() / 2; i++)
-		{
-			const double x2 = boundary.m_points[2 * i + 0];
-			const double x3 = boundary.m_points[2 * i + 1];
-			boundary.m_points[2 * i + 0] = +x3 - m_center[0];
-			boundary.m_points[2 * i + 1] = -x2 - m_center[1];
-		}
-		return boundary;
+		return;
 	}
 
 	//plastic center

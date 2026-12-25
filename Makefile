@@ -41,10 +41,10 @@ all : exe
 run : exe
 	./$(out_exe)
 
-lib : math materials $(out_lib)
+lib : math canvas materials $(out_lib)
 	@echo 'library build - $(mode): complete!'
 
-exe : lib canvas $(out_exe)
+exe : lib $(out_exe)
 	@echo 'executable build - $(mode): complete!'
 
 math :

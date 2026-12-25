@@ -3,6 +3,10 @@
 #include <cstdio>
 #include <algorithm>
 
+//Canvas
+#include "Canvas/inc/Math/vec2.hpp"
+#include "Canvas/inc/Objects/Tessellator.hpp"
+
 //Sections
 #include "Sections/inc/Mesh/Boundary.hpp"
 
@@ -53,6 +57,10 @@ namespace sections
 	const std::vector<uint32_t>& Boundary::offsets(void) const
 	{
 		return m_offsets;
+	}
+	const std::vector<uint32_t>& Boundary::triangles(void) const
+	{
+		return m_triangles;
 	}
 
 	//outlines
@@ -146,6 +154,22 @@ namespace sections
 	}
 
 	//geometry
+	void Boundary::tessellate(void)
+	{
+		//data
+		const uint32_t nl = outlines();
+		const uint32_t np = m_points.size() / 2;
+		//vertices
+		std::vector<canvas::vec2> vertices(np);
+		for(uint32_t i = 0; i < np; i++)
+		{
+			vertices[i][0] = float(m_points[2 * i + 0]);
+			vertices[i][1] = float(m_points[2 * i + 1]);
+		}
+		//triangles
+		m_triangles.resize(3 * (np + 2 * nl - 4));
+		canvas::objects::Tessellator(vertices.data(), m_offsets.data(), nl, m_triangles.data()).tessellate();
+	}
 	double Boundary::area(uint32_t index) const
 	{
 		double area = 0;

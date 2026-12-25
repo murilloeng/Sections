@@ -47,14 +47,6 @@ namespace sections
 		return m_fibers_radius = fibers_radius;
 	}
 
-	//boundary
-	Boundary Circle::boundary(void) const
-	{
-		Boundary boundary;
-		boundary.add_circle(0, 0, m_diameter / 2);
-		return boundary_position(boundary);
-	}
-
 	//geometry
 	void Circle::setup_fibers(void)
 	{
@@ -74,6 +66,10 @@ namespace sections
 				m_fibers.push_back(new fibers::Arc(a, q, r1, r2));
 			}
 		}
+	}
+	void Circle::setup_boundary(void)
+	{
+		m_boundary.add_circle(0, 0, m_diameter / 2);
 	}
 	void Circle::setup_isolated(void)
 	{
